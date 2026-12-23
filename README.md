@@ -46,3 +46,20 @@ With `MAIL_MAILER=log` nothing is sent. Recipients per request type are set in t
 The navigation menu and footer links are in `resources/views/components/layouts/site.blade.php`.
 
 Seeding only adds what is missing: it never overwrites edits made in the back office.
+
+## Deploying with Git (Hostinger)
+
+`public/build` is committed because the server has no Node. After any CSS or JS change,
+run `npm run build` and commit the result.
+
+On the server, after `git pull`:
+
+```sh
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan filament:assets
+php artisan optimize
+```
+
+`storage:link` needs `exec`, which is disabled there: create the link once with
+`ln -s "$(pwd)/storage/app/public" public/storage`.

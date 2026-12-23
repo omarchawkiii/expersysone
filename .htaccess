@@ -1,0 +1,6 @@
+# Shared hosting: if the whole project sits inside the web root, serve only public/.
+# This also keeps .env and the source code from being downloaded.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
