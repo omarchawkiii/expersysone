@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Futuristic mock-ups of the product screens, with fictional demo data.
+  Open mockups.html?s=tms-dashboard&t=0 ; render.cjs exports them all.
+-->
+<head>
+<meta charset="utf-8">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { width: 1600px; height: 800px; overflow: hidden; font-family: 'Manrope', 'Segoe UI', sans-serif; font-size: 15px; color: #eaf0ff; background: #050816; }
+.app { --a: #ffb648; --b: #ff6f5e; --line: rgb(140 170 255 / .14); width: 1600px; height: 800px; display: flex; position: relative;
+  background: radial-gradient(900px 500px at 100% -10%, color-mix(in srgb, var(--a) 17%, transparent), transparent 70%),
+              radial-gradient(800px 500px at 0% 110%, color-mix(in srgb, var(--b) 13%, transparent), transparent 70%), #050816; }
+.app::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; opacity: .35; mask-image: linear-gradient(160deg, #000, transparent 60%); }
+.amber { --a: #ffb648; --b: #ff6f5e; } .cyan { --a: #38e6e0; --b: #2f8dff; } .violet { --a: #b18cff; --b: #ff6fc8; } .green { --a: #4df0a0; --b: #25c7d9; }
+
+aside { position: relative; width: 224px; margin: 12px 0 12px 12px; padding: 16px 10px; border: 1px solid var(--line); border-radius: 20px; background: rgb(14 22 50 / .6); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; padding: 0 8px 14px; white-space: nowrap; }
+.brand i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--a), var(--b)); display: grid; place-items: center; box-shadow: 0 0 22px var(--a); }
+.brand i::after { content: ''; border-left: 10px solid #050816; border-block: 6px solid transparent; margin-left: 3px; }
+.nav { display: flex; align-items: center; gap: 12px; height: 37px; padding: 0 10px; border-radius: 11px; color: #9aa8cc; font-weight: 600; font-size: 14px; }
+.nav.on { color: #fff; background: linear-gradient(90deg, color-mix(in srgb, var(--a) 28%, transparent), transparent); box-shadow: inset 3px 0 0 var(--a); }
+.nav.on svg { color: var(--a); }
+.group { font-size: 11px; letter-spacing: .18em; color: var(--a); padding: 12px 10px 5px; font-weight: 800; }
+
+main { position: relative; flex: 1; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+header { display: flex; align-items: center; gap: 12px; height: 56px; flex: none; padding: 0 16px; border: 1px solid var(--line); border-radius: 18px; background: rgb(14 22 50 / .6); }
+h1 { font-size: 19px; letter-spacing: -.02em; margin-right: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 99px; font-size: 13px; font-weight: 700; border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); white-space: nowrap; }
+.pill::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 9px var(--c); }
+.r { --c: #ff5d73; } .o { --c: #ffc247; } .g { --c: #43f0a4; } .c { --c: #38d9ff; } .v { --c: #b18cff; } .m { --c: #8c9ac0; } .p { --c: #ff6fc8; } .x { --c: var(--a); }
+.spacer { flex: 1; }
+.user { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.user i { width: 34px; height: 34px; border-radius: 50%; background: conic-gradient(var(--a), var(--b), var(--a)); border: 3px solid #0b1230; }
+
+.glass { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, rgb(24 36 78 / .72), rgb(9 14 34 / .72)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .05); }
+.row { display: flex; align-items: center; gap: 10px; }
+.col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.fill { flex: 1; min-height: 0; min-width: 0; }
+.mono { font-family: 'JetBrains Mono', Consolas, monospace; font-variant-numeric: tabular-nums; }
+.muted { color: #8c9ac0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 11px; font-weight: 800; font-size: 13.5px; border: 1px solid color-mix(in srgb, var(--c, var(--a)) 55%, transparent); background: color-mix(in srgb, var(--c, var(--a)) 16%, transparent); color: var(--c, var(--a)); white-space: nowrap; }
+.btn.solid { background: linear-gradient(100deg, var(--c, var(--a)), color-mix(in srgb, var(--c, var(--a)) 60%, var(--b))); color: #050816; border: 0; box-shadow: 0 0 22px -6px var(--c, var(--a)); }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 13px; }
+.tabs span { padding: 6px 15px; border-radius: 9px; font-weight: 700; font-size: 13.5px; color: #8c9ac0; }
+.tabs span.on { background: var(--a); color: #050816; box-shadow: 0 0 18px -4px var(--a); }
+.input { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 13px; border-radius: 11px; border: 1px solid var(--line); background: rgb(5 9 24 / .65); color: #8c9ac0; font-weight: 600; font-size: 13.5px; }
+.chip { display: inline-grid; place-items: center; min-width: 40px; height: 23px; padding: 0 7px; border-radius: 7px; font-size: 11.5px; font-weight: 800; border: 1px solid var(--line); color: #c7d4f5; }
+.ico { width: 30px; height: 30px; border-radius: 9px; display: inline-grid; place-items: center; color: var(--c, var(--a)); border: 1px solid color-mix(in srgb, var(--c, var(--a)) 40%, transparent); background: color-mix(in srgb, var(--c, var(--a)) 12%, transparent); }
+.bar { height: 6px; border-radius: 9px; background: rgb(140 170 255 / .15); position: relative; }
+.bar b { position: absolute; inset: 0 auto 0 0; border-radius: 9px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 35%, transparent), var(--c)); box-shadow: 0 0 12px var(--c); }
+.bar b::after { content: ''; position: absolute; right: -5px; top: -2px; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--c); }
+table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+th { text-align: left; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--a); padding: 2px 14px; }
+td { padding: 0 14px; height: 52px; background: rgb(20 30 68 / .6); border-block: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+td:first-child { border-left: 1px solid var(--line); border-radius: 12px 0 0 12px; } td:last-child { border-right: 1px solid var(--line); border-radius: 0 12px 12px 0; }
+svg { flex: none; }
+</style>
+</head>
+<body></body>
+<script>
+const q = new URLSearchParams(location.search);
+const T = Number(q.get('t') || 0); // animation position, 0..1, loops
+
+const P = {
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', play: 'm8 5 11 7-11 7z', list: 'M8 6h13M8 12h13M8 18h9M3 6h.01M3 12h.01M3 18h.01',
+  cal: 'M3 6h18v15H3zM3 10h18M8 3v4M16 3v4', down: 'M12 3v12m0 0-5-5m5 5 5-5M4 21h16', up: 'M12 17V5m0 0-5 5m5-5 5 5M4 21h16',
+  layers: 'm12 3 9 5-9 5-9-5zM3 13l9 5 9-5', key: 'M8 19a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12l9-9M16 7l3 3', folder: 'M3 6h6l2 3h10v11H3z',
+  bolt: 'M13 2 4 14h7l-1 8 9-12h-7z', power: 'M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0', chart: 'M3 3v18h18M7 15l4-5 4 3 5-7', cog: 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3',
+  pin: 'M12 22s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12zM12 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4z', alert: 'M12 3 2 20h20zM12 10v4M12 17h.01', box: 'm12 3 9 4.5v9L12 21l-9-4.5v-9zM3 7.5 12 12l9-4.5M12 12v9',
+  wrench: 'M14.7 6.3a4 4 0 0 0-5.2 5.2L3 18v3h3l6.5-6.5a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z', users: 'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-1.5-5-4-5.7',
+  monitor: 'M2 4h20v13H2zM8 21h8M12 17v4', server: 'M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01', proj: 'M3 8h18v9H3zM15 12.5a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0zM6 12h4M6 17v2M18 17v2',
+  lamp: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 2h6s0-1 1-2a6 6 0 0 0-4-10z', sound: 'M4 9v6h4l5 4V5L8 9zM17 9a5 5 0 0 1 0 6', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5',
+  refresh: 'M21 12a9 9 0 0 1-15 6.7L3 16M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M3 21v-5h5', trash: 'M4 7h16M10 3h4M6 7l1 14h10l1-14', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', check: 'm4 12 5 5L20 6', x: 'M6 6l12 12M18 6 6 18', link: 'M10 14a4 4 0 0 1 0-6l3-3a4 4 0 0 1 6 6l-2 2M14 10a4 4 0 0 1 0 6l-3 3a4 4 0 0 1-6-6l2-2', home: 'M3 11 12 4l9 7M5 10v10h14V10', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+};
+const ic = (n, s = 18, w = 1.8) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
+const each = (list, fn) => list.map(fn).join('');
+const range = (n) => [...Array(n).keys()];
+const clock = (s) => [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
+const breathe = (i = 0) => 0.55 + 0.45 * Math.sin((T + i * 0.17) * Math.PI * 2);
+
+/* ---------- shells ---------- */
+const nav = (items, active) => each(items, ([label, icon]) => `<div class="nav ${label === active ? 'on' : ''}">${ic(icon)}${label}</div>`);
+const TMS = [['Dashboard', 'grid'], ['Playback Control', 'play'], ['Playlist Builder', 'list'], ['Scheduler', 'cal'], ['Ingester', 'down'], ['Multiplex', 'layers'], ['KDM Manager', 'key'], ['Library', 'folder'], ['Macros', 'bolt'], ['Power Control', 'power'], ['Performance Logs', 'chart'], ['Configuration', 'cog'], ['Maintenance', 'wrench']];
+const NOC = [['Dashboard', 'grid'], ['Locations', 'pin'], ['Playback', 'play'], ['Errors', 'alert'], ['Reports', 'chart'], ['Inventory', 'box'], ['Trackers', 'wrench']];
+const CMS = [['Schedule', 'cal'], ['Playlists', 'list'], ['CPLs', 'folder'], ['SPLs', 'layers'], ['KDMs', 'key'], ['Playlist Builder', 'edit'], ['Planner', 'clock'], ['Transfer Content', 'up']];
+
+const shell = (theme, brand, side, head, body) => `<div class="app ${theme}">
+  <aside><div class="brand"><i></i>${brand}</div>${side}</aside>
+  <main><header>${head}<div class="spacer"></div>${ic('cog')}${ic('alert')}<div class="user">admin<i></i></div></header>${body}</main></div>`;
+
+const tms = (active, body, { theme = 'amber', title = active } = {}) => shell(theme, 'SpotLight TMS', nav(TMS, active),
+  `<h1>${title}</h1><span class="pill r">3 Errors</span><span class="pill o">7 Content</span><span class="pill g">Storage 46%</span><span class="pill m">Demo Cinemas</span>`, body);
+
+const noc = (theme, group, active, title, body) => shell(theme, theme === 'violet' ? 'MediaCore CMS' : 'Sentinel NOC',
+  `<div class="group">SENTINEL NOC</div>${nav(NOC, group === 'NOC' ? active : '')}<div class="group">MEDIACORE CMS</div>${nav(CMS, group === 'CMS' ? active : '')}`.replaceAll('height="18"', 'height="17"'),
+  `<h1>${title}</h1><span class="pill o">12 Alerts</span><span class="pill m">All locations</span>`, body);
+
+/* ---------- SpotLight TMS ---------- */
+const FILMS = ['Orbit of Glass', 'The Last Lantern', 'Neon Harbor', 'Paper Titans', 'Solar Drift', 'Midnight Cartographer', 'Echo Valley', 'Crimson Tide Road', 'Little Comet'];
+
+function dashboard({ count, toasts }) {
+  const cards = each(range(count), (i) => {
+    const playing = count === 9 ? i !== 5 : [2].includes(i) || (toasts && i !== 3);
+    const c = playing ? 'g' : 'r';
+    const total = 7100 + i * 260;
+    const done = playing ? Math.round(total * (0.18 + ((i * 0.13) % 0.62)) + T * 120) : 0;
+    const big = count === 4;
+    return `<div class="glass col ${c}" style="padding:${big ? 20 : 14}px 16px;gap:${big ? 16 : 9}px;border-color:color-mix(in srgb,var(--c) 40%,transparent);position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0 0 auto;height:2px;background:var(--c);box-shadow:0 0 18px var(--c)"></div>
+      <div class="row"><span class="ico mono"><b>${i + 1}</b></span><b style="font-size:${big ? 19 : 16}px">Screen-0${i + 1}</b><span class="spacer"></span><span class="pill ${c}">${playing ? 'Playing' : 'Stopped'}</span></div>
+      <b style="font-size:${big ? 24 : 17}px;letter-spacing:-.02em">${playing || i === 0 ? FILMS[i] : '—'}</b>
+      <div class="bar ${c}"><b style="width:${playing ? (done / total) * 100 : i === 0 ? 100 : 0}%"></b></div>
+      <div class="row mono muted" style="justify-content:space-between;font-size:12.5px"><span>${clock(done)}</span><span>${clock(total)}</span></div>
+      <div class="row" style="gap:8px;margin-top:auto;border-top:1px solid var(--line);padding-top:${big ? 16 : 9}px">
+        ${each([['server', 'Server'], ['proj', 'Projector'], ['lamp', 'Lamp']], ([n, l]) => `<div class="col" style="align-items:center;gap:4px;width:${big ? 82 : 48}px"><span class="ico ${c}">${ic(n, 17)}</span>${big ? `<small class="muted">${l}</small>` : ''}</div>`)}
+        <span class="spacer"></span>
+        <div style="text-align:right"><b class="mono" style="font-size:${big ? 30 : 20}px">${(4 + ((i * 7) % 25) / 10).toFixed(1)}</b><div class="row muted" style="gap:4px;justify-content:flex-end;height:${big ? 18 : 12}px;align-items:flex-end">${each(range(9), (k) => `<i style="width:3px;border-radius:2px;background:var(--c);height:${playing ? 3 + breathe(k * 2 + i) * (big ? 15 : 9) : 3}px"></i>`)}</div></div>
+      </div></div>`;
+  });
+  const list = [['r', '1 projector error'], ['r', '5 server errors'], ['r', '6 contents not playable'], ['o', '12 keys expire before session start'], ['o', '3 keys expire in 48 hours'], ['r', '1 unlinked movie']];
+  const alerts = !toasts ? '' : `<div class="col" style="position:absolute;right:26px;top:80px;width:330px;gap:8px">${each(list, ([c, text], i) => {
+    const show = Math.min(Math.max((T - 0.12 - i * 0.07) * 12, 0), 1) * Math.min((1 - T) * 14, 1);
+    return `<div class="glass row ${c}" style="padding:12px 14px;border-color:var(--c);background:#0d1330f2;box-shadow:0 14px 30px #000a;opacity:${show};transform:translateX(${(1 - show) * 60}px)"><span class="ico">${ic('alert', 17)}</span><b>${text}</b></div>`;
+  })}</div>`;
+  return tms('Dashboard', `<div class="fill" style="display:grid;gap:12px;grid-template-columns:repeat(${count === 9 ? 3 : 2},1fr);grid-template-rows:repeat(${count === 9 ? 3 : 2},1fr)">${cards}</div>${alerts}`);
+}
+
+const transport = () => `<div class="glass row" style="height:52px;flex:none;padding:0 12px;gap:8px">${each(range(9), (i) => `<span class="btn ${[2, 3].includes(i) ? 'r' : 'g'}" style="flex:1;height:32px">${ic([2, 3].includes(i) ? 'x' : 'play', 13)} ${i + 1}</span>`)}</div>`;
+
+function calendar() {
+  const hours = ['16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00', '23:00', '00:00', '01:00'];
+  const rows = range(8).map((i) => {
+    const start = [[2, 30, 62], [0, 34, 67], [9, 46], [13, 41, 70], [5, 38, 68], [1, 30, 60], [16, 48], [8, 40, 71]][i];
+    return `<div style="display:flex;height:54px;border-top:1px solid var(--line)">
+      <div style="width:150px;flex:none;padding:7px 14px"><b>Screen-0${i + 1}</b><div class="row muted" style="gap:6px;margin-top:2px">${ic('monitor', 13)}${ic('server', 13)}${ic('proj', 13)}${ic('sound', 13)}</div></div>
+      <div style="flex:1;position:relative">${each(start, (x, k) => {
+        const c = x < 26 ? 'o' : x < 55 ? 'p' : 'c';
+        const width = k === start.length - 1 ? Math.min(100 - x, 26) : Math.min(start[k + 1] - x - 1.5, 26);
+        return `<div class="${c}" style="position:absolute;left:${x}%;width:${width}%;top:6px;bottom:6px;border-radius:10px;padding:3px 10px;border:1px solid color-mix(in srgb,var(--c) 65%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 38%,#0a1030),color-mix(in srgb,var(--c) 14%,#0a1030));box-shadow:inset 3px 0 0 var(--c);overflow:hidden;white-space:nowrap">
+          <b style="font-size:13px">${FILMS[(i + k * 3) % 9]}</b><div class="mono" style="font-size:11px;opacity:.75">${hours[Math.floor(x / 10)]} · ${x < 26 ? 'ended' : x < 55 ? 'playing' : 'scheduled'}</div></div>`;
+      })}</div></div>`;
+  }).join('');
+  const now = 40 + T * 8;
+  return tms('Scheduler', `<div class="row"><div class="tabs"><span>List View</span><span class="on">Calendar View</span><span>Weekly</span><span>Errors</span></div><div class="input" style="width:230px">${ic('search', 15)}Search movie…</div><span class="spacer"></span><span class="btn">‹ Previous</span><b>Friday, October 31</b><span class="btn">Next ›</span></div>
+    <div class="glass fill" style="position:relative;overflow:hidden">
+      <div style="display:flex;height:38px;padding-left:150px;align-items:center">${each(hours, (h) => `<span class="mono muted" style="flex:1;font-size:12.5px">${h}</span>`)}</div>${rows}
+      <div style="position:absolute;top:8px;bottom:0;left:calc(150px + (100% - 150px) * ${now / 100});width:2px;background:#ff5d73;box-shadow:0 0 16px #ff5d73"><span class="mono" style="position:absolute;top:0;left:-23px;background:#ff5d73;color:#fff;border-radius:6px;font-size:11px;padding:2px 6px;font-weight:700">NOW</span></div>
+    </div>${transport()}`);
+}
+
+function session() {
+  const done = 0.3 + T * 0.45;
+  const rows = [['Black_10S_2D', 'Non encrypted'], ['LANTERN_TLR-1_F_EN_2K_DEMO_OV', 'Non encrypted'], ['NEONHARBOR_TLR-2_S_EN-MS_2K_DEMO_OV', 'Non encrypted'], ['CINEMA_SAFETY_PSA_51_2K_DEMO', 'Non encrypted'], ['ORBITOFGLASS_FTR_S_EN_51_2K_DEMO', 'KDM valid']];
+  return tms('Scheduler', `<div class="glass col fill" style="padding:20px 24px;gap:16px;border-color:color-mix(in srgb,var(--a) 45%,transparent)">
+      <div class="row"><span class="ico">${ic('clock')}</span><b style="font-size:21px">Session Details · Screen 8 (POS)</b><span class="spacer"></span><span class="btn m">${ic('x', 15)} Close</span></div>
+      <div class="row" style="gap:28px"><div><small class="muted">SESSION START</small><div class="mono" style="font-size:19px">2026-01-09 22:15:00</div></div><div><small class="muted">SESSION END</small><div class="mono" style="font-size:19px">2026-01-10 00:33:39</div></div>
+        <div class="fill g" style="padding-left:20px"><div class="row mono" style="justify-content:space-between;margin-bottom:8px"><span>${clock(3660 + T * 600)}</span><b style="color:var(--c)">${(done * 100).toFixed(1)}%</b><span>02:18:39</span></div><div class="bar g"><b style="width:${done * 100}%"></b></div></div></div>
+      <div class="row">${ic('list')}<b>Composition Playlist</b></div>
+      <table><tr><th>Title</th><th>CPL present</th><th>Playable</th><th>Keys</th><th>Content available on</th></tr>
+      ${each(rows, ([name, key], i) => { const active = Math.floor(T * 5) === i; return `<tr><td class="mono" style="${active ? 'color:var(--a);box-shadow:inset 3px 0 0 var(--a)' : ''}">${name}</td><td><span class="pill g">Yes</span></td><td><span class="pill g">Yes</span></td><td class="muted">${key}</td><td><span class="chip" style="color:var(--a);border-color:var(--a)">LMS</span> ${each(range(8), (s) => `<span class="chip">S-0${s + 1}</span> `)}</td></tr>`; })}</table>
+    </div>${transport()}`, { title: 'Scheduler' });
+}
+
+const macros = () => tms('Macros', `<div class="row"><div class="input" style="width:260px">${ic('monitor', 15)}<b style="color:#fff">Screen-01</b></div><div class="input fill">${ic('search', 15)}Search a macro…</div></div>
+  <div class="fill" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${each([['2D Flat', 'monitor'], ['2D Scope', 'monitor'], ['3D Flat', 'layers'], ['3D Scope', 'layers'], ['Dowser Close', 'x'], ['Dowser Open', 'eye'], ['House Lights 50%', 'lamp'], ['Lamp On', 'power'], ['Sound Fader 7.0', 'sound']], ([n, i], k) => `
+    <div class="glass col" style="padding:20px;justify-content:space-between;${k === 0 ? 'border-color:var(--a);box-shadow:0 0 30px -8px var(--a)' : ''}"><div class="row" style="gap:14px"><span class="ico" style="width:52px;height:52px;border-radius:15px">${ic(i, 26)}</span><div><b style="font-size:20px">Man ${n}</b><div class="muted">Duration 0 s</div></div></div><span class="btn ${k === 0 ? 'solid' : ''}" style="height:42px">${ic('play', 14)} Execute</span></div>`)}</div>${transport()}`);
+
+const power = () => tms('Power Control', `<div class="row"><div class="tabs"><span class="on">Power Control</span><span>Schedule Jobs</span></div><div class="input" style="width:230px">${ic('monitor', 15)}<b style="color:#fff">Screen-01</b></div><span class="btn">${ic('refresh', 15)} Refresh</span></div>
+  <div class="row" style="gap:12px;align-items:stretch">
+    <div class="glass fill" style="padding:18px 22px"><small class="muted">CURRENT SHOW / TASK</small><div style="font-size:22px;font-weight:800">Orbit of Glass</div><div class="mono muted">CPL: ORBITOFGLASS_FTR_2D_51_2K_DEMO · State: Play</div></div>
+    <div class="glass" style="padding:18px 22px;width:400px"><small class="muted">LAST SHOW</small><div style="font-size:18px;font-weight:800">The Last Lantern</div><div class="mono muted">Start 21:30 · End 23:54</div></div></div>
+  <div class="fill" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">${each([['Devices', 'bolt', [['Full Shut Down', 'r', 'power'], ['Full Power On', 'g', 'bolt']]], ['Server', 'server', [['Shutdown', 'r', 'power'], ['Standby', 'o', 'clock'], ['Wake', 'g', 'bolt'], ['Power On', 'g', 'power'], ['Reboot', 'c', 'refresh']]], ['Projector', 'proj', [['Standby', 'o', 'clock'], ['Power On', 'g', 'power']]]], ([name, icon, buttons], i) => `
+    <div class="glass col" style="padding:20px;align-items:center"><div class="row" style="align-self:stretch">${ic(icon)}<b style="font-size:19px">${name}</b><span class="spacer"></span><span class="pill g">On</span></div>
+      <div class="g" style="width:132px;height:132px;flex:none;border-radius:50%;display:grid;place-items:center;margin:6px 0;background:conic-gradient(var(--c) ${70 + i * 9}%,#ffffff12 0);box-shadow:0 0 ${24 + breathe(i) * 22}px -6px var(--c)"><div style="width:114px;height:114px;border-radius:50%;background:#0a1130;display:grid;place-items:center;color:var(--c)">${ic(icon, 46, 1.4)}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-self:stretch;margin-top:auto">${each(buttons, ([l, c, n]) => `<span class="btn ${c}" style="height:40px">${ic(n, 15)} ${l}</span>`)}</div></div>`)}</div>
+  <div class="glass row" style="padding:14px 20px">${ic('power')}<b>Power Distribution Unit</b><span class="muted">Disabled on this screen</span></div>`, { theme: 'green' });
+
+const jobs = () => tms('Power Control', `<div class="row"><div class="tabs"><span>Power Control</span><span class="on">Schedule Jobs</span></div><span class="spacer"></span><span class="pill g">Enabled</span><span class="pill m">Disabled</span><span class="btn solid">${ic('check', 15)} Save</span></div>
+  <div class="glass fill" style="padding:10px 18px"><table><tr><th>Screen</th><th>Task</th><th>Timing</th><th>Power window</th><th>Status</th></tr>
+  ${each(range(10), (i) => { const on = i % 2; return `<tr><td>Screen-0${Math.floor(i / 2) + 1}</td><td><span class="pill ${on ? 'g' : 'r'}">${on ? 'Full-ON' : 'Full-ShutDown'}</span></td><td class="mono">2026-01-${on ? '10 1' + (i % 4) + ':01:00' : '10 00:' + (12 + i * 3) + ':38'}</td><td style="width:34%"><div class="bar ${on ? 'g' : 'r'}"><b style="width:${20 + ((i * 29) % 65)}%"></b></div></td><td class="muted">Scheduled</td></tr>`; })}</table></div>`, { theme: 'green' });
+
+function library() {
+  const gauge = (label, value, c) => `<div class="glass row fill ${c}" style="padding:14px 20px;gap:18px"><div style="width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) ${value}%,#ffffff12 0);box-shadow:0 0 ${14 + breathe() * 18}px -6px var(--c)"><div class="mono" style="width:60px;height:60px;border-radius:50%;background:#0a1130;display:grid;place-items:center;font-weight:800">${value}%</div></div><div><b style="font-size:19px">${label}</b><div class="muted">Server storage used</div></div></div>`;
+  const unused = Math.floor(T * 6);
+  return tms('Library', `<div class="row" style="gap:12px">${gauge('LMS', 46, 'x')}${gauge('Screen-01', 62, 'g')}${gauge('Screen-02', 38, 'g')}${gauge('Screen-03', 87, 'o')}</div>
+    <div class="row"><div class="tabs"><span class="on">CPLs</span><span>SPLs</span><span>KDMs</span></div><div class="input fill">${ic('search', 15)}Search the library…</div><span class="pill o">Smart AI · 3 unused CPLs</span><span class="btn solid">${ic('bolt', 15)} Clean</span></div>
+    <div class="glass fill" style="padding:8px 18px;overflow:hidden"><table><tr><th>Title</th><th>Kind</th><th>Size</th><th>Available on</th><th>Usage</th></tr>
+    ${each(['ORBITOFGLASS_FTR_2D', 'LASTLANTERN_FTR_2D', 'NEONHARBOR_TLR-2', 'SPRING_PROMO_15S', 'OLD_FESTIVE_ADV_30S', 'PAPERTITANS_TLR-1', 'CINEMA_SAFETY_PSA'], (n, i) => { const old = [2, 4, 6].includes(i); return `<tr><td class="mono" style="${unused === i ? 'box-shadow:inset 3px 0 0 var(--a);color:var(--a)' : ''}">${n}</td><td class="muted">${i < 2 ? 'Feature' : i === 2 || i === 5 ? 'Trailer' : 'Advertisement'}</td><td class="mono">${i < 2 ? (170 + i * 14) + '.2 GB' : (190 + i * 31) + '.6 MB'}</td><td>${each(range(6), (k) => `<span class="chip">S-0${k + 1}</span> `)}</td><td><span class="pill ${old ? 'o' : 'g'}">${old ? 'Unused' : 'Scheduled'}</span></td></tr>`; })}</table></div>`);
+}
+
+/* ---------- Sentinel NOC ---------- */
+function map() {
+  // Stylised Klang Valley: west coast on the left, land as a dot matrix.
+  const coast = [[120, 0], [210, 60], [300, 110], [390, 190], [430, 260], [455, 340], [520, 390], [600, 430], [700, 500], [760, 520], [1340, 520], [1340, 0]];
+  const inside = (x, y) => { let c = false; for (let i = 0, j = coast.length - 1; i < coast.length; j = i++) { const [a, b] = coast[i], [d, e] = coast[j]; if ((b > y) !== (e > y) && x < ((d - a) * (y - b)) / (e - b) + a) c = !c; } return c; };
+  let dots = '';
+  for (let y = 8; y < 520; y += 13) for (let x = 130; x < 1340; x += 13) if (inside(x, y)) dots += `<circle cx="${x}" cy="${y}" r="${1.6 + ((x * y) % 3) * 0.3}" opacity="${0.16 + ((x + y * 3) % 7) * 0.035}"/>`;
+  const pins = [[610, 150], [655, 190], [700, 205], [735, 215], [672, 232], [715, 245], [640, 255], [690, 270], [750, 260], [560, 265], [545, 290], [720, 300], [700, 335], [820, 410], [665, 165]];
+  const cities = [['Kuala Selangor', 370, 130], ['Shah Alam', 455, 250], ['Kuala Lumpur', 790, 200], ['Puchong', 780, 300], ['Seremban', 850, 415], ['Port Dickson', 650, 475]];
+  const hub = [690, 260];
+  return noc('cyan', 'NOC', 'Dashboard', 'Dashboard', `<div class="glass fill" style="position:relative;overflow:hidden">
+    <svg width="100%" height="100%" viewBox="0 0 1340 520" preserveAspectRatio="xMidYMid slice">
+      <g fill="var(--a)">${dots}</g><polyline points="${coast.slice(0, 10).join(' ')}" fill="none" stroke="var(--a)" stroke-width="2" opacity=".7"/>
+      ${each([90, 180, 270], (r, i) => `<circle cx="${hub[0]}" cy="${hub[1]}" r="${r + T * 90}" fill="none" stroke="var(--a)" opacity="${0.35 - i * 0.09}"/>`)}
+      ${each(pins, ([x, y]) => `<path d="M${hub} Q${(x + hub[0]) / 2} ${(y + hub[1]) / 2 - 40} ${x} ${y}" fill="none" stroke="var(--a)" opacity=".35"/>`)}
+      ${each(pins, ([x, y], i) => `<circle cx="${x}" cy="${y}" r="${9 + breathe(i) * 9}" fill="#ff5d73" opacity=".22"/><circle cx="${x}" cy="${y}" r="6" fill="#ff5d73" stroke="#fff" stroke-width="2"/>`)}
+      ${each(cities, ([n, x, y]) => `<text x="${x}" y="${y}" fill="#dbe6ff" font-size="17" font-weight="700" font-family="Segoe UI">${n}</text>`)}
+    </svg>
+    <div class="col" style="position:absolute;left:16px;top:16px;gap:6px"><span class="btn" style="width:38px;padding:0">+</span><span class="btn" style="width:38px;padding:0">−</span></div>
+    <span class="pill c" style="position:absolute;right:18px;top:18px">Live · 15 locations</span></div>
+  <div class="row" style="gap:12px">${each([['g', 'play', 0, 'Currently Playing'], ['c', 'clock', 0, 'Currently Paused'], ['o', 'box', 271, 'Currently Idle'], ['r', 'alert', 35, 'Currently Offline']], ([c, i, n, l]) => `
+    <div class="glass row fill ${c}" style="height:92px;padding:0 22px;gap:18px;border-color:color-mix(in srgb,var(--c) 50%,transparent);box-shadow:inset 0 -3px 0 var(--c)"><span class="ico" style="width:50px;height:50px;border-radius:14px">${ic(i, 24)}</span><div><b class="mono" style="font-size:32px">${n}</b><div class="muted" style="font-weight:700">${l}</div></div></div>`)}</div>`);
+}
+
+const planner = () => noc('cyan', 'CMS', 'Planner', 'Planner', `<div class="row"><div class="tabs"><span>Plan</span><span>History</span><span>Automation</span><span class="on">Films</span><span>Templates</span></div><span class="spacer"></span><div class="input" style="width:240px">${ic('search', 15)}Search…</div><span class="btn r">${ic('trash', 15)} Clean Archive Plans</span><span class="btn solid">+ Create New</span></div>
+  <div class="glass fill" style="padding:12px 18px"><table><tr><th>No</th><th>Movie title</th><th>Creation date</th><th>Sites</th><th>Rollout</th><th>Status</th><th>Action</th></tr>
+  ${each(range(9), (i) => `<tr><td class="mono muted">${i + 1}</td><td><b style="font-size:16px">${FILMS[i].toUpperCase()}</b></td><td class="mono">2026-01-0${(i % 8) + 1} 12:${17 + i}:04</td><td><span class="chip">${5 + ((i * 3) % 11)} sites</span></td><td style="width:190px"><div class="bar ${i === 2 ? 'o' : 'c'}"><b style="width:${i === 2 ? 62 : 100}%"></b></div></td><td><span class="pill ${i === 2 ? 'o' : 'g'}">${i === 2 ? 'Draft' : 'Published'}</span></td><td><div class="row" style="gap:6px"><span class="ico v">${ic('eye', 15)}</span><span class="ico c">${ic('monitor', 15)}</span><span class="ico o">${ic('edit', 15)}</span><span class="ico r">${ic('trash', 15)}</span></div></td></tr>`)}</table></div>`);
+
+const builder = () => {
+  const item = (name, meta, extra, on) => `<div class="glass row" style="padding:9px 14px;border-radius:13px;${on ? 'border-color:var(--a);box-shadow:0 0 22px -8px var(--a)' : ''}"><div class="fill"><b class="mono" style="font-size:13.5px">${name}</b><div class="muted" style="font-size:12px">${meta}</div></div>${extra}<span class="ico">${ic('search', 14)}</span></div>`;
+  return noc('cyan', 'CMS', 'Playlist Builder', 'Playlist Builder', `<div class="row" style="align-items:stretch;gap:12px;flex:1;min-height:0">
+    <div class="col fill"><div class="row"><span class="btn v">${ic('refresh', 15)} Refresh</span><span class="btn o">${ic('down', 15)} Ingest SPL</span><div class="input fill">${ic('search', 15)}All elements</div></div><b style="text-align:center;color:var(--a);letter-spacing:.16em;font-size:12px">ADVERTISEMENT</b>
+      ${each(['SPRING_PROMO_15S_DEMO', 'COFFEE_CO_ADV_30S', 'MOBILE_5G_ADV_F_2K', 'POPCORN_COMBO_HD', 'AIRLINE_HOLIDAYS_ADV', 'BANK_REWARDS_30S', 'EV_LAUNCH_SPOT_2K'], (n, i) => item(n, '00:00:' + (15 + i * 5) + ' · Subtitle, VI, HI', `<span class="chip">2D</span><span class="chip">${i % 3 ? 'Flat 1.85' : 'Scope 2.39'}</span><span class="chip">5.1</span>`))}</div>
+    <div class="col fill"><div class="row"><span class="btn g solid">+ New</span><span class="btn c">${ic('down', 15)} Save</span><span class="btn o">${ic('folder', 15)} Open</span><div class="input fill"><b style="color:#fff">Orbit of Glass · Evening</b></div></div><b style="text-align:center;color:var(--a);letter-spacing:.16em;font-size:12px">PLAYLIST</b>
+      ${each([['Black_15S_2D', '00:00:00'], ['PreShow_2D_Flat (macro)', '00:00:00'], ['LANTERN_TRAILER_1', '00:00:15'], ['NEONHARBOR_TLR-2', '00:01:56'], ['PAPERTITANS_TLR-1', '00:03:43'], ['CINEMA_SAFETY_PSA', '00:05:15'], ['ORBITOFGLASS_FTR', '00:05:30']], ([n, t], i) => item(`<span style="color:var(--a)">${String(i + 1).padStart(2, '0')}</span>&nbsp; ${n}`, 'Starts at ' + t, `<span class="ico r">${ic('trash', 14)}</span>`, i === 1))}</div></div>`);
+};
+
+const playback = () => noc('cyan', 'NOC', 'Playback', 'Playback', `<div class="row"><span class="btn solid">${ic('refresh', 15)} Refresh</span><div class="input fill">${ic('search', 15)}Search a location or screen…</div><span class="pill g">38 online</span><span class="pill r">3 need attention</span></div>
+  <div class="col fill">${each([[9, []], [7, [6]], [8, [1]], [9, [1]], [8, []]], ([count, bad], row) => `<div class="glass row fill" style="padding:8px 16px;gap:8px"><div style="width:112px"><b style="font-size:16px">Location ${row + 1}</b><div class="muted" style="font-size:12px">${count} screens</div></div>
+    ${each(range(9), (i) => i >= count ? '<div style="flex:1"></div>' : `<div class="col ${bad.includes(i) ? 'r' : 'g'}" style="flex:1;gap:8px;align-items:center;justify-content:center;height:100%;border-radius:13px;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);background:color-mix(in srgb,var(--c) ${bad.includes(i) ? 8 + breathe(i) * 16 : 9}%,transparent)"><b>Screen-0${i + 1}</b><div class="row" style="gap:6px;color:var(--c)">${ic('server', 15)}${ic('proj', 15)}${ic('lamp', 15)}${ic('sound', 15)}</div></div>`)}</div>`)}</div>`);
+
+const transfer = () => {
+  const list = (names, picked) => `<div class="col fill" style="gap:6px">${each(names, (n, i) => `<div class="row mono" style="height:44px;padding:0 14px;border-radius:11px;font-size:13px;font-weight:700;border:1px solid ${picked.includes(i) ? 'var(--a)' : 'var(--line)'};background:${picked.includes(i) ? 'color-mix(in srgb,var(--a) 18%,transparent)' : '#10183a99'}">${ic('folder', 15)}<span class="fill">${n}</span>${picked.includes(i) ? ic('check', 16) : ''}</div>`)}</div>`;
+  return noc('cyan', 'CMS', 'Transfer Content', 'Transfer Content', `<div class="row"><div class="tabs"><span class="on">Transfer</span><span>Monitor</span><span>Logs</span></div></div>
+    <div class="row fill" style="align-items:stretch;gap:12px">
+      <div class="glass col fill" style="padding:14px"><div class="row"><span class="btn solid fill">${ic('up', 15)} Transfer</span><span class="btn fill">${ic('layers', 15)} Multi-Transfer</span></div><div class="input">${ic('search', 15)}Search the NOC storage…</div>${list(['LOYALTY_REWARD_MS-19LUFS', 'LOYALTY_REWARD_EN-19LUFS', 'FESTIVE_ADV_30S_2K_DEMO', 'SLEEPWELL_MATTRESS_30S', 'PINK_TEST_F_EN_2K', 'PHONE_LAUNCH_ADV_2D', 'BROADBAND_ADV_1_F_2K', 'AIRLINE_HOLIDAYS_ADV', 'ENERGY_SAVER_PSA'], [4, 5, 7])}</div>
+      <div class="col" style="justify-content:center;width:54px;align-items:center">${each(range(3), (i) => `<span style="color:var(--a);opacity:${0.25 + breathe(-i) * 0.75};font-size:44px;line-height:.8">›</span>`)}</div>
+      <div class="glass col fill" style="padding:14px"><div class="row"><div class="input fill">${ic('pin', 15)}<b style="color:#fff">TMS Location</b></div></div><div class="input">${ic('search', 15)}Search the location…</div>${list(['SMARTPHONE_V40_30S_HD', 'WATER_FILTER_PSA_30S', 'MAGIC_PHONE_7PRO_30S', 'BIKE_CLUB_MS_30S_HD', 'JAM_LEGEND_MS_30S', 'SWEET_MOMENTS_30S', 'COMFORT_CHAIR_EN_30S', 'QUICKCARE_ADV_30S', 'FLATPACK_HOME_30S'], [])}</div></div>`);
+};
+
+/* ---------- MediaCore CMS ---------- */
+const chips = (i) => `<span class="chip" style="color:var(--a);border-color:var(--a)">LMS</span> ${each(range(8), (s) => (s + i) % 7 === 3 ? '' : `<span class="chip">S-0${s + 1}</span> `)}`;
+const toolbar = (clean) => `<div class="row"><div class="input" style="width:190px">${ic('pin', 15)}<b style="color:#fff">Demo</b></div><div class="input" style="width:190px">${ic('monitor', 15)}All screens</div><div class="input fill">${ic('search', 15)}Search…</div><span class="btn r">${ic('trash', 15)} Delete</span><span class="btn r">${ic('pin', 15)} Delete From Locations</span><span class="btn solid">${ic('bolt', 15)} ${clean}</span></div>`;
+
+const cpls = () => noc('violet', 'CMS', 'CPLs', 'CPLs', `${toolbar('Clean Content')}<div class="glass fill" style="padding:10px 18px"><table><tr><th>No</th><th>CPL name</th><th>Content kind</th><th>Size</th><th>Available on</th><th>Action</th></tr>
+  ${each(['SPRING_PROMO_15S', 'MOBILE_5G_ADV', 'COFFEE_CO_ADV', 'LANTERN_TRAILER_1', 'NEONHARBOR_TLR-2', 'CINEMA_SAFETY_PSA', 'BANK_REWARDS_30S', 'ORBITOFGLASS_FTR', 'PAPERTITANS_TLR-1'], (n, i) => `<tr><td class="mono muted">${i + 1}</td><td class="mono" style="color:var(--a)">${n}</td><td><span class="pill ${i === 7 ? 'c' : [3, 4, 8].includes(i) ? 'p' : 'v'}">${i === 7 ? 'Feature' : [3, 4, 8].includes(i) ? 'Trailer' : 'Advertisement'}</span></td><td class="mono">${i === 7 ? '184.20 GB' : (187 + i * 23) + '.4 MB'}</td><td>${chips(i)}</td><td><span class="ico">${ic('search', 15)}</span></td></tr>`)}</table></div>`);
+
+const spls = () => noc('violet', 'CMS', 'SPLs', 'SPLs', `${toolbar('Clean SPLs')}<div class="glass fill" style="padding:10px 18px"><table><tr><th>No</th><th>Playlist</th><th>Available on</th><th>Duration</th><th>Action</th></tr>
+  ${each(FILMS, (n, i) => `<tr><td class="mono muted">${i + 1}</td><td><b style="font-size:15.5px">${n}</b></td><td>${chips(i + 2)}</td><td class="mono">0${2 - (i === 8)}:${String(9 + i * 5).padStart(2, '0')}:${String(17 + i * 4).padStart(2, '0')}</td><td><div class="row" style="gap:6px"><span class="ico">${ic('search', 15)}</span><span class="ico g">${ic('down', 15)}</span></div></td></tr>`)}</table></div>`);
+
+const kdms = () => noc('violet', 'CMS', 'KDMs', 'KDMs', `<div class="row"><div class="input" style="width:190px">${ic('pin', 15)}<b style="color:#fff">Demo</b></div><div class="input" style="width:190px">${ic('monitor', 15)}All screens</div><div class="input fill">${ic('search', 15)}Search…</div><span class="btn m">${ic('refresh', 15)} Refresh</span><span class="btn solid">${ic('up', 15)} Upload KDMs</span></div>
+  <div class="glass fill" style="padding:10px 18px"><table><tr><th>Screen</th><th>Content name</th><th>Begin validity</th><th>End validity</th><th>Content</th><th>KDM</th><th>Time left</th><th>Target</th></tr>
+  ${each(FILMS, (n, i) => { const missing = i === 2 || i === 4; return `<tr><td>Screen-01</td><td class="mono" style="font-size:13px">${n.toUpperCase().replaceAll(' ', '')}_FTR_2D_2K</td><td class="mono">2026-01-0${(i % 8) + 1} 11:00</td><td class="mono">2026-02-12 23:59</td><td><span class="ico ${missing ? 'o' : 'g'}">${ic(missing ? 'x' : 'check', 15)}</span></td><td><span class="ico g">${ic('key', 15)}</span></td><td style="width:170px"><div class="mono" style="font-size:12.5px;margin-bottom:5px">${3 + i}D 1H 18M</div><div class="bar ${i < 2 ? 'o' : 'g'}"><b style="width:${22 + i * 8}%"></b></div></td><td class="muted">Player</td></tr>`; })}</table></div>`);
+
+const SCREENS = {
+  'tms-dashboard': () => dashboard({ count: 4, toasts: false }), 'tms-alerts': () => dashboard({ count: 4, toasts: true }), 'tms-screens': () => dashboard({ count: 9, toasts: false }),
+  'tms-scheduler': calendar, 'tms-session': session, 'tms-library': library, 'tms-macros': macros, 'power-control': power, 'power-jobs': jobs,
+  'noc-dashboard': map, 'noc-planner': planner, 'noc-builder': builder, 'noc-playback': playback, 'noc-transfer': transfer,
+  'cms-cpls': cpls, 'cms-spls': spls, 'cms-kdms': kdms,
+};
+document.body.innerHTML = SCREENS[q.get('s') || 'tms-dashboard']();
+</script>
+</html>
