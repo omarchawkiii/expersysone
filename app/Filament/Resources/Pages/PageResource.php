@@ -43,7 +43,9 @@ class PageResource extends Resource
                     ->disabled(fn (?Page $record): bool => $record?->slug === 'home'),
                 Select::make('accent')->label('Couleur')->options(Blocks::ACCENTS)->default('blue')->required(),
                 Toggle::make('is_published')->label('Publiée')->default(true)->inline(false),
-                Textarea::make('meta_description')->label('Description pour Google')->rows(2)->maxLength(300)->columnSpanFull(),
+                TextInput::make('seo_title')->label('Titre pour Google')->maxLength(70)
+                    ->helperText('Laisser vide pour utiliser le titre de la page. 50 à 60 caractères conseillés.')->columnSpanFull(),
+                Textarea::make('meta_description')->label('Description pour Google')->rows(2)->maxLength(300)->helperText('120 à 155 caractères conseillés.')->columnSpanFull(),
             ]),
             Builder::make('blocks')->label('Contenu de la page')
                 ->blocks(Blocks::all())

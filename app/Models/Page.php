@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['slug', 'title', 'accent', 'meta_description', 'blocks', 'is_published'])]
+#[Fillable(['slug', 'title', 'seo_title', 'accent', 'meta_description', 'blocks', 'is_published'])]
 class Page extends Model
 {
     #[Scope]

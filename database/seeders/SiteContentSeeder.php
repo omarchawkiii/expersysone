@@ -6,6 +6,7 @@ use App\Models\HelpArticle;
 use App\Models\Page;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 
@@ -58,8 +59,10 @@ class SiteContentSeeder extends Seeder
 
     private function pages(): void
     {
+        $seo = require database_path('seeders/content/seo.php');
+
         foreach (require database_path('seeders/content/pages.php') as $slug => $page) {
-            Page::firstOrCreate(['slug' => $slug], $page);
+            Page::firstOrCreate(['slug' => $slug], array_merge($page, Arr::except($seo[$slug] ?? [], 'replaces')));
         }
     }
 

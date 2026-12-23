@@ -26,6 +26,23 @@ const drop = document.querySelector('.drop');
 const dropButton = drop?.querySelector('.drop-btn');
 dropButton?.addEventListener('click', () => dropButton.setAttribute('aria-expanded', drop.classList.toggle('open')));
 
+/* Light / dark theme */
+const root = document.documentElement;
+const themeButton = document.querySelector('[data-theme-toggle]');
+const applyTheme = (light) => {
+    if (light) root.dataset.theme = 'light';
+    else delete root.dataset.theme;
+    themeButton?.setAttribute('aria-pressed', light);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f5f7fd' : '#04060f');
+    dispatchEvent(new Event('themechange'));
+};
+themeButton?.addEventListener('click', () => {
+    const light = root.dataset.theme !== 'light';
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch { /* private mode */ }
+    applyTheme(light);
+});
+applyTheme(root.dataset.theme === 'light');
+
 /* Reveal on scroll + counters */
 const countUp = (element) => {
     const target = parseFloat(element.dataset.count);
@@ -119,7 +136,8 @@ $$('[data-tabs]').forEach((showcase) => {
 /* Hero: projector beam with floating dust */
 $$('[data-beam]').forEach((canvas) => {
     const context = canvas.getContext('2d');
-    const accent = getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#2fb4ff';
+    const readAccent = () => getComputedStyle(canvas).getPropertyValue('--accent').trim() || '#5b8cff';
+    let accent = readAccent();
     let width = 0;
     let height = 0;
     let visible = true;
@@ -172,6 +190,8 @@ $$('[data-beam]').forEach((canvas) => {
         draw(time);
         if (visible) frame = requestAnimationFrame(loop);
     };
+
+    addEventListener('themechange', () => { accent = readAccent(); draw(performance.now()); });
 
     resize();
     new ResizeObserver(() => { resize(); draw(performance.now()); }).observe(canvas);

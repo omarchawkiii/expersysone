@@ -1,5 +1,7 @@
 @php($content = $article->rendered())
-<x-layouts.site :title="$article->title.' — Help Center'" :description="$article->summary" accent="amber">
+<x-layouts.site :title="'SpotLight TMS '.$article->title.' — Help Center'" :description="$article->summary ? 'SpotLight TMS '.$article->title.' guide. '.$article->summary : null" accent="amber"
+    :breadcrumbs="['Help Center' => route('help.index'), 'SpotLight TMS' => route('help.spotlight'), $article->title => route('help.show', $article)]"
+    :article="['headline' => $article->title, 'description' => $article->summary, 'datePublished' => $article->created_at?->toAtomString(), 'dateModified' => $article->updated_at?->toAtomString()]">
     <div class="wrap doc">
         <aside class="doc-nav">
             <a class="back" href="{{ route('help.spotlight') }}">← SpotLight TMS</a>

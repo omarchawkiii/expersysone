@@ -2,5 +2,15 @@
 # This also keeps .env and the source code from being downloaded.
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # One address per page: https://expersysone.com, without www or trailing slash.
+    RewriteCond %{HTTP_HOST} ^www\.expersysone\.com$ [NC]
+    RewriteRule ^ https://expersysone.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP_HOST} ^expersysone\.com$ [NC]
+    RewriteRule ^ https://expersysone.com%{REQUEST_URI} [L,R=301]
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

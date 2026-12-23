@@ -1,4 +1,4 @@
-<x-layouts.site title="Help Center" description="Guides and support for the ExpersysOne products.">
+<x-layouts.site title="Help Center" seo-title="Help Center — Guides and Support | ExpersysOne" description="Help Center for ExpersysOne cinema software: user guides for SpotLight TMS, plus a contact form for sales and technical support." :breadcrumbs="['Help Center' => route('help.index')]">
     <section class="section section-top">
         <div class="wrap">
             <header class="heading center"><p class="eyebrow rise">Support</p><h1 class="rise">Help <em class="hl">Center</em></h1></header>

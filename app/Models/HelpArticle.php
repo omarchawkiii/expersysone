@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Media;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
@@ -39,7 +40,33 @@ class HelpArticle extends Model
             return "<h{$match[1]} id=\"{$id}\">{$match[2]}</h{$match[1]}>";
         }, (string) $this->body);
 
-        return ['html' => $html, 'toc' => $toc];
+        return ['html' => $this->describeImages((string) $html), 'toc' => $toc];
+    }
+
+    private function describeImages(string $html): string
+    {
+        $number = 0;
+
+        return preg_replace_callback('/<img\b([^>]*?)\/?>/su', function (array $match) use (&$number): string {
+            $number++;
+            $attributes = $match[1];
+
+            if (! preg_match('/\balt="[^"]+"/', $attributes)) {
+                $attributes = preg_replace('/\s*\balt=""/', '', $attributes);
+                $attributes .= ' alt="'.e("SpotLight TMS {$this->title}, screenshot {$number}").'"';
+            }
+
+            if (! str_contains($attributes, 'loading=')) {
+                $attributes .= ' loading="lazy" decoding="async"';
+            }
+
+            if (! str_contains($attributes, 'width=') && preg_match('/\bsrc="([^"]+)"/', $attributes, $source)
+                && $size = Media::dimensions($source[1])) {
+                $attributes .= " width=\"{$size[0]}\" height=\"{$size[1]}\"";
+            }
+
+            return "<img{$attributes}>";
+        }, $html);
     }
 
     protected function casts(): array

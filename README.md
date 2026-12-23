@@ -63,3 +63,11 @@ php artisan optimize
 
 `storage:link` needs `exec`, which is disabled there: create the link once with
 `ln -s "$(pwd)/storage/app/public" public/storage`.
+
+## SEO
+
+- Page titles and descriptions: admin > Pages ("Titre pour Google", "Description pour Google").
+- `/sitemap.xml` and `/robots.txt` are generated. Submit the sitemap in Google Search Console after going live.
+- Redirects from the former WordPress site: `config/seo.php`.
+- On a test copy, set `SEO_NOINDEX=true` in `.env`. Set it back to `false` for the real site.
+- The sharing image is `public/og-image.jpg`.

@@ -10,10 +10,16 @@ class SitemapController extends Controller
 {
     public function __invoke(): Response
     {
-        $urls = Page::query()->published()->pluck('slug')
-            ->map(fn (string $slug): string => $slug === 'home' ? url('/') : url($slug))
-            ->push(route('help.index'), route('help.spotlight'))
-            ->merge(HelpArticle::query()->published()->get()->map(fn (HelpArticle $article): string => route('help.show', $article)));
+        $pages = Page::query()->published()->get(['slug', 'updated_at'])
+            ->map(fn (Page $page): array => ['loc' => $page->slug === 'home' ? url('/') : url($page->slug), 'lastmod' => $page->updated_at]);
+
+        $articles = HelpArticle::query()->published()->get()
+            ->map(fn (HelpArticle $article): array => ['loc' => route('help.show', $article), 'lastmod' => $article->updated_at]);
+
+        $urls = $pages->concat([
+            ['loc' => route('help.index'), 'lastmod' => null],
+            ['loc' => route('help.spotlight'), 'lastmod' => $articles->max('lastmod')],
+        ])->concat($articles);
 
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml');
     }

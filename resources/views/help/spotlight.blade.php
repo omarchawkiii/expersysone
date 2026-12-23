@@ -1,4 +1,4 @@
-<x-layouts.site title="SpotLight TMS — Help Center" description="SpotLight TMS user guides." accent="amber">
+<x-layouts.site title="SpotLight TMS User Guides — Help Center" description="SpotLight TMS user guides: dashboard, playback control, scheduler, playlist builder, ingester, multiplex, library and KDM manager." accent="amber" :breadcrumbs="['Help Center' => route('help.index'), 'SpotLight TMS' => route('help.spotlight')]">
     <section class="section section-top">
         <div class="wrap">
             <a class="back" href="{{ route('help.index') }}">← Help Center</a>

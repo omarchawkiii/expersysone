@@ -7,7 +7,9 @@
             @foreach ([false, true] as $copy)
                 <ul @if ($copy) aria-hidden="true" @endif>
                     @foreach (array_merge($data['logos'] ?? [], $data['logos'] ?? []) as $logo)
-                        <li><img src="{{ \App\Support\Media::url($logo['image'] ?? null) }}" alt="{{ $copy ? '' : ($logo['name'] ?? '') }}" loading="lazy"></li>
+                        @php($src = \App\Support\Media::url($logo['image'] ?? null))
+                        @php($size = \App\Support\Media::dimensions($src))
+                        <li><img src="{{ $src }}" @if ($size) width="{{ $size[0] }}" height="{{ $size[1] }}" @endif alt="{{ $copy ? '' : ($logo['name'] ?? '') }}" loading="lazy"></li>
                     @endforeach
                 </ul>
             @endforeach

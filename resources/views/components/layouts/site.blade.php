@@ -1,4 +1,4 @@
-@props(['title', 'description' => null, 'accent' => 'blue'])
+@props(['title', 'seoTitle' => null, 'description' => null, 'accent' => 'blue', 'breadcrumbs' => [], 'article' => null, 'noindex' => false])
 @php
     $site = \App\Models\Setting::values();
     $logo = \App\Support\Media::url($site['logo'] ?? null);
@@ -9,23 +9,41 @@
         ['Power Control PDU', '/power-control-pdu', 'green', 'power', 'Power management'],
     ];
     $links = [['About', 'about-expersysone'], ['Help Center', 'help-center'], ['Pricing', 'pricing'], ['Contact', 'contact-us']];
+    $pageTitle = $seoTitle ?: \App\Support\Seo::title($title);
 @endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title }} — ExpersysOne</title>
+    <title>{{ $pageTitle }}</title>
     @if ($description)
         <meta name="description" content="{{ $description }}">
         <meta property="og:description" content="{{ $description }}">
     @endif
-    <meta property="og:title" content="{{ $title }} — ExpersysOne">
-    <meta property="og:type" content="website">
-    <link rel="canonical" href="{{ url()->current() }}">
+    @if ($noindex || config('seo.noindex'))
+        <meta name="robots" content="noindex, follow">
+    @else
+        <link rel="canonical" href="{{ url()->current() }}">
+        <script type="application/ld+json">{!! \App\Support\Seo::jsonLd($site, $pageTitle, $description, $breadcrumbs, $article) !!}</script>
+    @endif
+    <meta property="og:title" content="{{ $pageTitle }}">
+    <meta property="og:type" content="{{ $article ? 'article' : 'website' }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:site_name" content="ExpersysOne">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="{{ url('og-image.jpg') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#04060f">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23060a18'/%3E%3Cpath d='M9 7l8 5-8 5z' fill='%231e9bf0'/%3E%3C/svg%3E">
-    <script>document.documentElement.classList.add('js')</script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>
+        document.documentElement.classList.add('js');
+        try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="accent-{{ $accent }}">
@@ -38,6 +56,9 @@
             <a href="{{ route('home') }}" class="logo" aria-label="ExpersysOne — home">
                 @if ($logo)<img src="{{ $logo }}" alt="ExpersysOne" width="230" height="30">@else ExpersysOne @endif
             </a>
+            <button class="theme" type="button" aria-label="Light theme" aria-pressed="false" data-theme-toggle>
+                <x-glyph name="sun" class="only-dark" /><x-glyph name="moon" class="only-light" />
+            </button>
             <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu" data-burger><i></i><i></i></button>
             <nav id="menu" class="menu" aria-label="Main">
                 <a href="{{ route('home') }}" class="menu-link" @if (request()->routeIs('home')) aria-current="page" @endif>Home</a>
